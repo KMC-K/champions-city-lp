@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>첫 화면 스크롤 모션 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#231815;--gold:#e6c98f;--ember:#e0441c;--grad-ember:linear-gradient(118deg,#ff7a45 0%,#e0441c 34%,#b32800 66%,#7a1603 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,sans-serif;background:#1d0601;color:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.switch{position:fixed;z-index:50;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;background:rgba(20,8,4,.75);backdrop-filter:blur(10px);border:1px solid rgba(230,201,143,.35);border-radius:999px}
+.switch a{padding:8px 14px;font-size:13px;font-weight:700;color:rgba(255,255,255,.7);text-decoration:none;border-radius:999px;white-space:nowrap}
+.switch a.on{background:#fff;color:var(--ink)}
+.stage{position:relative;height:260vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.35),rgba(10,6,4,0) 30%,rgba(20,6,2,.85) 80%,#1d0601);will-change:opacity}
+.copy{position:absolute;left:0;right:0;bottom:0;padding:0 22px 9vh;max-width:1080px;margin:0 auto;will-change:transform,opacity}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:6px 12px;border:1px solid rgba(230,201,143,.55);background:rgba(20,8,4,.5);color:#f3dfb8}
+.badge i{width:7px;height:7px;border-radius:50%;background:#ff7a45}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.18;font-weight:700;letter-spacing:-.045em;margin-top:14px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:#f2d49b}
+.sub{margin-top:12px;color:rgba(255,255,255,.82);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:14px;font-weight:700;padding:7px 12px;border:1px solid rgba(230,201,143,.4);background:rgba(20,8,4,.4)}
+.chips b{color:var(--gold)}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:520px}
+.cta a{height:54px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;text-decoration:none}
+.cta .m{background:var(--grad-ember)}.cta .l{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint::after{content:"";width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.after{padding:80px 22px 120px;max-width:1080px;margin:0 auto;background:#1d0601}
+.after p{color:rgba(255,255,255,.6);line-height:1.8}
+.after b{display:block;font-size:22px;margin-bottom:10px;color:#fff}
+
+/* B: 창문 확장 */
+.win{position:absolute;inset:0;will-change:clip-path}
+.intro{position:absolute;left:0;right:0;top:14vh;text-align:center;padding:0 22px;will-change:transform,opacity}
+.intro small{display:block;font-size:12px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.intro strong{display:block;font-size:clamp(28px,6vw,52px);font-weight:700;letter-spacing:-.04em;margin-top:10px;line-height:1.2}
+
+/* C: 층수 상승 */
+.floor{position:absolute;right:22px;top:50%;transform:translateY(-50%);text-align:right;will-change:opacity}
+.floor b{display:block;font-size:clamp(72px,18vw,160px);font-weight:800;letter-spacing:-.06em;line-height:.9;background:linear-gradient(105deg,#a87b3c,#e6c98f 30%,#fff1d2 50%,#d4ae6c 70%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.floor span{font-size:14px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.75)}
+.gauge{position:absolute;left:22px;top:18vh;bottom:18vh;width:2px;background:rgba(255,255,255,.2)}
+.gauge i{position:absolute;left:0;right:0;bottom:0;background:var(--gold);height:0}
+@media(prefers-reduced-motion:reduce){.stage{height:100vh}}
+</style>
+</head>
+<body>
+<nav class="switch"><a href="?v=a">A 시네마 줌</a><a href="?v=b">B 창문 확장</a><a href="?v=c">C 49층 상승</a></nav>
+<main id="app"></main>
+<section class="after"><b>↓ 여기부터는 기존 랜딩 내용(빠른 등록, 돈 계산…)이 이어집니다</b><p>시안 확인용 페이지입니다. 위쪽 버튼으로 A·B·C를 바꿔 보세요. 휴대폰에서는 손가락으로 천천히 한 번 쓸어 올리면 됩니다.</p></section>
+<script>
+const v=(new URLSearchParams(location.search).get('v')||'a').toLowerCase();
+document.querySelectorAll('.switch a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+v));
+const COPY=`<span class="badge"><i></i>선착순 동·호 지정 계약 중</span>
+<h1>계약금 <em>1천만원</em>으로<br>광주 49층 랜드마크</h1>
+<p class="sub">광주 최초 복합용도개발 올뉴 챔피언스시티 1차</p>
+<div class="chips"><span>1차 계약금 <b>1천만원</b></span><span><b>6개월</b> 후 전매</span><span>토지거래허가 <b>대상 아님</b></span></div>
+<div class="cta"><a class="m" href="#">분양가표 받기 →</a><a class="l" href="#">전화 상담</a></div>`;
+const app=document.getElementById('app');
+const T={
+ a:`<section class="stage"><div class="pin"><img id="img" src="img/lp/hero-aerial.webp" alt=""><div class="shade" id="shade"></div><div class="copy" id="copy">${COPY}</div><div class="hint" id="hint">SCROLL</div></div></section>`,
+ b:`<section class="stage"><div class="pin"><div class="intro" id="intro"><small>ALL NEW CHAMPIONS CITY</small><strong>광주의 새로운 중심,<br>그 첫 번째 단지</strong></div><div class="win" id="win"><img id="img" src="img/lp/aerial-front.webp" alt=""><div class="shade" id="shade"></div><div class="copy" id="copy">${COPY}</div></div><div class="hint" id="hint">SCROLL</div></div></section>`,
+ c:`<section class="stage"><div class="pin"><img id="img" src="img/lp/hero-aerial.webp" alt=""><div class="shade" id="shade"></div><div class="gauge"><i id="gauge"></i></div><div class="floor" id="floor"><b id="fl">1</b><span>FLOOR</span></div><div class="copy" id="copy">${COPY}</div><div class="hint" id="hint">SCROLL</div></div></section>`
+};
+app.innerHTML=T[v]||T.a;
+const $=id=>document.getElementById(id),stage=document.querySelector('.stage');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-Math.pow(1-t,3),seg=(p,a,b)=>ease(clamp((p-a)/(b-a)));
+function frame(){
+  const r=stage.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
+  $('hint').style.opacity=1-seg(p,0,.1);
+  if(v==='b'){
+    const e=seg(p,.05,.6);
+    const ins=(1-e)*28, rad=(1-e)*28; // 창문 크기(%)와 모서리
+    $('win').style.clipPath=`inset(${ins+12*(1-e)}% ${ins*0.55}% ${ins*0.35}% ${ins*0.55}% round ${rad}px)`;
+    $('img').style.transform=`scale(${1.25-.25*e})`;
+    $('intro').style.opacity=1-seg(p,.05,.35);$('intro').style.transform=`translateY(${-60*seg(p,.05,.4)}px)`;
+    const c=seg(p,.55,.85);$('copy').style.opacity=c;$('copy').style.transform=`translateY(${40*(1-c)}px)`;$('shade').style.opacity=c;
+  }else if(v==='c'){
+    const e=seg(p,0,.7);
+    $('img').style.transform=`scale(1.55) translateY(${-14+28*e}%)`; // 아래(지상)에서 위(하늘)로 카메라 상승 느낌
+    $('fl').textContent=Math.max(1,Math.round(49*e));
+    $('gauge').style.height=(e*100)+'%';
+    $('floor').style.opacity=1-seg(p,.72,.85);
+    const c=seg(p,.72,.95);$('copy').style.opacity=c;$('copy').style.transform=`translateY(${40*(1-c)}px)`;$('shade').style.opacity=.35+.65*c;
+  }else{
+    const e=seg(p,0,.75);
+    $('img').style.transform=`scale(${1+.35*e}) translateY(${-4*e}%)`;
+    $('shade').style.opacity=.55+.45*e;
+    const t=seg(p,0,.5);
+    $('copy').style.transform=`translateY(${-40*t}px) scale(${1-.04*t})`;
+    $('copy').style.opacity=1;
+  }
+  raf=0;
+}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});addEventListener('resize',frame);frame();
+</script>
+</body>
+</html>
