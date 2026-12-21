@@ -581,6 +581,14 @@ $$('input[name=phone]').forEach(ph=>ph.addEventListener('input',()=>{let v=ph.va
 const markDone=()=>{$$('form .qbody').forEach(b=>b.style.display='none');$$('form .done').forEach(d=>d.classList.add('on'));
   const d=$('#dock .d-main');d.textContent='접수 완료 · 전화 상담';d.href='tel:'+C.TEL.replace(/\D/g,'')};
 if(sessionStorage.getItem('lead'))markDone();
+/* 전송: fetch → sendBeacon → 숨은 폼 순서로 시도 (인앱 브라우저 대비) */
+async function post(b){
+  try{await fetch(C.FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:b,keepalive:true});return}catch(e){}
+  try{if(navigator.sendBeacon&&navigator.sendBeacon(C.FORM_ENDPOINT,new Blob([b.toString()],{type:'application/x-www-form-urlencoded'})))return}catch(e){}
+  await new Promise((ok,no)=>{try{const n='sx'+Date.now(),fr=document.createElement('iframe');fr.name=n;fr.style.display='none';document.body.appendChild(fr);
+    const fm=document.createElement('form');fm.method='POST';fm.action=C.FORM_ENDPOINT;fm.target=n;fm.style.display='none';
+    b.forEach((v,k)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)});
+    document.body.appendChild(fm);fm.submit();setTimeout(ok,1200)}catch(e){no(e)}})}
 async function send(f,where){const m=$('.msg',f);m.className='msg';
   const name=f.name.value.trim(),phone=f.phone.value.replace(/\D/g,'');
   if(!name){m.textContent='성함을 입력해 주세요.';f.name.focus();return}
@@ -595,7 +603,7 @@ async function send(f,where){const m=$('.msg',f);m.className='msg';
   const btn=$('button[type=submit]',f),label=btn.textContent;btn.disabled=true;btn.textContent='접수 중…';
   try{
     if(!C.FORM_ENDPOINT)throw new Error('no endpoint');
-    await fetch(C.FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:b});
+    await post(b);
     track('Lead',{content_name:'분양가표',content_category:visit?'방문예약':(where==='quick'?'빠른등록':'분양가표')});
     sessionStorage.setItem('lead','1');markDone();
   }catch(err){m.textContent='접수가 원활하지 않습니다. '+C.TEL+'로 전화 주시면 바로 안내해 드립니다.'}
