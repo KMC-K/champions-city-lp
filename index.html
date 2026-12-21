@@ -13,7 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#231815">
 <link rel="icon" href="img/logo.svg">
-<link rel="preload" as="image" href="img/lp/hero-aerial.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/lp/hero-rise.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/lp/hero-wide.webp" media="(min-width:900px)" fetchpriority="high">
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -64,11 +65,26 @@ header .wrap{display:flex;align-items:center;justify-content:space-between}
 .h-tel svg{width:16px;height:16px}
 
 /* 히어로 */
-.hero{position:relative;isolation:isolate;min-height:min(100svh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3d5a7a}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2;animation:zoom 14s var(--ease) both}
+.hero-stage{position:relative;height:175vh;height:175svh;background:#1d0601}
+.hero{position:sticky;top:0;isolation:isolate;height:100vh;height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3d5a7a}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero picture img{object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;transform:scale(1.7);will-change:transform}
 @keyframes zoom{from{transform:scale(1.1)}to{transform:none}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,6,4,.45) 0%,rgba(10,6,4,0) 26%,rgba(10,6,4,.25) 45%,rgba(20,6,2,.92) 78%,#1d0601 100%)}
-.hero-in{padding:120px 0 40px}
+.hero-old::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,6,4,.45) 0%,rgba(10,6,4,0) 26%,rgba(10,6,4,.25) 45%,rgba(20,6,2,.92) 78%,#1d0601 100%)}
+.hero-in{padding:120px 0 40px;opacity:0;transform:translateY(40px);will-change:opacity,transform}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:140px;z-index:0;background:linear-gradient(180deg,rgba(10,6,4,.55),rgba(10,6,4,0));pointer-events:none}
+.hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,6,4,.2),rgba(10,6,4,0) 30%,rgba(20,6,2,.55) 60%,rgba(20,6,2,.95) 88%,#1d0601);opacity:.25;will-change:opacity}
+.floor{position:absolute;right:max(20px,calc((100% - 1080px)/2));top:50%;transform:translateY(-58%);text-align:right;will-change:opacity}
+.floor small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.85);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.floor b{display:block;font-size:clamp(88px,22vw,180px);font-weight:800;letter-spacing:-.06em;line-height:.92;background:linear-gradient(105deg,#a87b3c,#e6c98f 30%,#fff1d2 50%,#d4ae6c 72%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.floor span{font-size:13px;font-weight:700;letter-spacing:.24em;color:rgba(255,255,255,.8)}
+.gauge{position:absolute;left:max(20px,calc((100% - 1080px)/2));top:18%;bottom:24%;width:2px;background:rgba(255,255,255,.25)}
+.gauge i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--gold);box-shadow:0 0 12px rgba(230,201,143,.8)}
+.scroll-hint{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.62);white-space:nowrap;pointer-events:none}
+.scroll-hint::after{content:"";width:1px;height:28px;background:linear-gradient(rgba(255,255,255,.8),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:1024px){.scroll-hint{bottom:36px}}
+@media(prefers-reduced-motion:reduce){.hero-stage{height:auto}.hero{position:relative}.hero-in{opacity:1;transform:none}.floor,.gauge,.scroll-hint{display:none}.hero picture img{transform:none}.hero .shade{opacity:1}}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px 6px 10px;background:rgba(224,68,28,.92);border-radius:2px}
 .live i{position:relative;width:8px;height:8px;border-radius:50%;background:#fff}
 .live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:ping 1.8s infinite}
@@ -317,9 +333,17 @@ if(CONFIG.PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){
 
 <main>
 <!-- ① 첫 화면 -->
-<section class="hero" id="top">
-  <img src="img/lp/hero-aerial.webp" alt="광주 도심 위로 솟은 챔피언스시티 49층 주동과 더현대 광주 조감도" fetchpriority="high">
-  <div class="wrap hero-in">
+<section class="hero-stage" id="top">
+<div class="hero" id="hero">
+  <picture>
+    <source media="(min-width:900px)" srcset="img/lp/hero-wide.webp">
+    <img id="heroImg" src="img/lp/hero-rise.webp" alt="광주 최고 49층 올뉴 챔피언스시티 주동과 단지 조경 CG" fetchpriority="high">
+  </picture>
+  <div class="shade" id="heroShade"></div>
+  <div class="gauge" aria-hidden="true"><i id="gauge"></i></div>
+  <div class="floor" id="floor" aria-hidden="true"><small>광주 최고층</small><b id="floorNum">1</b><span>FLOOR</span></div>
+  <p class="scroll-hint" id="scrollHint">살짝 내려 보세요</p>
+  <div class="wrap hero-in" id="heroCopy">
     <span class="live hero-fade"><i></i>선착순 동·호 지정 계약 중</span>
     <h1 class="hero-fade" style="--d:.08s" id="heroH"></h1>
     <p class="sub hero-fade" style="--d:.16s" id="heroS"></p>
@@ -332,6 +356,7 @@ if(CONFIG.PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){
     </div>
     <p class="cg">※ CG 이미지는 실제와 다를 수 있습니다. The Hyundai Gwangju designed by © Herzog &amp; de Meuron</p>
   </div>
+</div>
 </section>
 
 <!-- ①-2 빠른 등록 -->
@@ -561,10 +586,27 @@ const count=el=>{const to=+el.dataset.count,t0=performance.now();(function f(t){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(count);io.unobserve(e.target)}),{rootMargin:'0px 0px -10% 0px',threshold:.1});
 $$('[data-r]').forEach(el=>io.observe(el));
 
+/* 첫 화면: 스크롤하면 49층까지 상승 */
+(()=>{const st=$('#top'),img=$('#heroImg'),cp=$('#heroCopy'),sh=$('#heroShade'),fl=$('#floor'),num=$('#floorNum'),g=$('#gauge'),hint=$('#scrollHint');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=t=>1-Math.pow(1-t,3),sg=(p,a,b)=>ez(cl((p-a)/(b-a)));
+  let raf=0;const f=()=>{raf=0;const r=st.getBoundingClientRect(),p=cl(-r.top/Math.max(1,r.height-innerHeight));
+    const t0=cl(p/.62),rise=t0*t0*(3-2*t0);
+    img.style.transform=`scale(${(1.7-.66*rise).toFixed(4)})`;
+    num.textContent=Math.max(1,Math.round(49*rise));g.style.height=(rise*100)+'%';
+    fl.style.opacity=1-sg(p,.6,.74);g.parentElement.style.opacity=1-sg(p,.6,.74);
+    hint.style.opacity=1-sg(p,0,.08);
+    const c=sg(p,.58,.86);cp.style.opacity=c;cp.style.transform=`translateY(${(40*(1-c)).toFixed(1)}px)`;cp.style.pointerEvents=c>.5?'auto':'none';
+    sh.style.opacity=.25+.75*sg(p,.5,.86)};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+  /* 첫 화면 버튼은 상승을 건너뛰고 바로 문구로 */
+})();
+
 /* 헤더 / 고정 바 (폼 보일 땐 숨김) */
 const hd=$('#hd'),dock=$('#dock'),form=$('#form');
 const vis=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*.8&&r.bottom>innerHeight*.2};
-const onS=()=>{hd.classList.toggle('s',scrollY>innerHeight*.5);dock.classList.toggle('hide',vis(form)||vis($('#quickLead')))};
+const heroStage=$('#top');
+const onS=()=>{hd.classList.toggle('s',scrollY>heroStage.offsetHeight-80);dock.classList.toggle('hide',vis(form)||vis($('#quickLead')))};
 addEventListener('scroll',onS,{passive:true});onS();
 
 /* CTA 클릭 기록 */
